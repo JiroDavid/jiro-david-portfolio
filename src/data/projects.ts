@@ -24,6 +24,7 @@ export const projects: Project[] = [
     tech: ['Python', 'FastAPI', 'Next.js', 'Whisper', 'Ollama', 'FFmpeg'],
     github: 'https://github.com/JiroDavid/ai-twitch-clip-editor',
     image: '/assets/twitch-demo-ss.png',
+    showcase: 'https://github.com/JiroDavid/twitchtok-showcase',
     status: 'complete',
   },
   {
