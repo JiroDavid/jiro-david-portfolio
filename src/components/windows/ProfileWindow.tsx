@@ -14,7 +14,7 @@ export default function ProfileWindow({ theme }: { theme: WorkspaceTheme }) {
 
       <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '18px', gap: '14px' }}>
         <img
-          src="/assets/jiro.JPG"
+          src="/assets/new_pfp.jpg"
           alt="Jiro David"
           style={{
             width: '120px',
