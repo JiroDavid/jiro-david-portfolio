@@ -6,7 +6,6 @@ export interface Project {
   description: string
   tech: string[]
   github: string
-  youtube?: string
   showcase?: string
   showcaseLabel?: string
   video?: string
@@ -24,8 +23,6 @@ export const projects: Project[] = [
       'Full-stack app that converts Twitch clips to vertical 9:16 for Shorts and TikTok. Whisper for transcription, Ollama for content analysis, FFmpeg for render pipeline. Adopted by 10 streamers in a 30-user beta. Per-speaker caption colours, automatic layout detection, metadata automation. Showcase version built for CCI Festival with 3 pre-loaded clips, live render, and a phone frame reveal.',
     tech: ['Python', 'FastAPI', 'Next.js', 'Whisper', 'Ollama', 'FFmpeg'],
     github: 'https://github.com/JiroDavid/ai-twitch-clip-editor',
-    youtube: 'https://www.youtube.com/watch?v=DwAc-PRauQY',
-    showcase: 'https://github.com/JiroDavid/twitchtok-showcase',
     image: '/assets/twitch-demo-ss.png',
     status: 'complete',
   },
@@ -36,7 +33,6 @@ export const projects: Project[] = [
       'Local Twitch TTS alert app with AI voice cloning - no cloud, no subscriptions. Channel point redeems are spoken in a voice cloned from a 10-30 second sample (F5-TTS on GPU) while an animated alert banner with the viewer\'s name and message appears in OBS. One-click Twitch login, shiba-themed native dashboard, voice and GIF libraries with in-app previews, test alerts, TTS queue, and system tray.',
     tech: ['Python', 'FastAPI', 'F5-TTS', 'PyTorch', 'pywebview', 'OBS'],
     github: 'https://github.com/JiroDavid/ShimaTTS',
-    youtube: 'https://www.youtube.com/watch?v=qQTdEA_w2CY',
     image: '/assets/shimatts-ss.png',
     status: 'complete',
   },
@@ -47,7 +43,6 @@ export const projects: Project[] = [
       'Pipeline for YouTube creators. Transcribes with Whisper, analyses frames with LLaVA, generates storyboard panels via ComfyUI with a custom SDXL LoRA.',
     tech: ['Python', 'Gradio', 'LLaVA', 'ComfyUI', 'LoRA'],
     github: 'https://github.com/JiroDavid/video-storyboarder',
-    youtube: 'https://www.youtube.com/watch?v=zaeQMB_12VU',
     image: '/assets/video-storyboarder.png',
     status: 'complete',
   },

@@ -113,24 +113,6 @@ function PreviewModal({ project, theme, onClose }: { project: Project; theme: Wo
           GITHUB
         </a>
 
-        {project.youtube && (
-          <a
-            href={project.youtube}
-            target="_blank" rel="noopener noreferrer"
-            style={{
-              display: 'flex', alignItems: 'center', gap: '8px',
-              padding: '10px 22px',
-              border: `1px solid ${theme.border}`,
-              borderRadius: '6px',
-              background: `${theme.a2}20`,
-              color: theme.a1, fontSize: '11px', letterSpacing: '0.1em',
-              textDecoration: 'none', fontFamily: 'inherit',
-            }}
-          >
-            <i className="ti ti-brand-youtube" style={{ fontSize: '15px' }} />
-            PROJECT BREAKDOWN
-          </a>
-        )}
 
         {project.showcase && (
           <a
@@ -283,19 +265,6 @@ export default function ProjectWindow({ theme, project }: Props) {
             </div>
           </div>
 
-          {project.youtube && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <i className="ti ti-brand-youtube" style={{ fontSize: '16px', color: theme.muted, flexShrink: 0 }} />
-              <div>
-                <p style={{ fontSize: '8px', letterSpacing: '0.1em', color: theme.muted, marginBottom: '2px' }}>PROJECT BREAKDOWN</p>
-                <a href={project.youtube} target="_blank" rel="noopener noreferrer"
-                  style={{ fontSize: '10px', color: theme.a1, textDecoration: 'none', opacity: 0.85 }}
-                  onClick={(e) => e.stopPropagation()}>
-                  Watch on YouTube ↗
-                </a>
-              </div>
-            </div>
-          )}
 
           {project.showcase && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

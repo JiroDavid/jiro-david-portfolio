@@ -116,9 +116,6 @@ function ProjectsPage() {
             </div>
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <a href={project.github} target="_blank" rel="noreferrer" style={{ fontSize: '9px', color: theme.a2, textDecoration: 'none', letterSpacing: '0.06em' }}>↗ GITHUB</a>
-              {project.youtube && (
-                <a href={project.youtube} target="_blank" rel="noreferrer" style={{ fontSize: '9px', color: theme.a2, textDecoration: 'none', letterSpacing: '0.06em' }}>↗ DEMO</a>
-              )}
               {project.showcase && (
                 <a href={project.showcase} target="_blank" rel="noreferrer" style={{ fontSize: '9px', color: theme.a3, textDecoration: 'none', letterSpacing: '0.06em' }}>↗ SHOWCASE</a>
               )}
