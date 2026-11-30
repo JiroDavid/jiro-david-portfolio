@@ -7,13 +7,16 @@ interface Props {
   poster: string
   title: string
   style?: React.CSSProperties
+  videoRef?: React.RefObject<HTMLVideoElement>
+  onExpand?: () => void
 }
 
-// Autoplays muted and loops. Hover unmutes, leaving mutes again, click toggles fullscreen.
-// It is one <video> element throughout, so sound and fullscreen never restart playback.
-export default function VideoBanner({ src, poster, title, style }: Props) {
+// Autoplays muted and loops. Hover unmutes, leaving mutes again. Click calls onExpand
+// (the caller opens its preview from the current time), or toggles fullscreen without it.
+export default function VideoBanner({ src, poster, title, style, videoRef, onExpand }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
-  const vidRef = useRef<HTMLVideoElement>(null)
+  const ownRef = useRef<HTMLVideoElement>(null)
+  const vidRef = videoRef ?? ownRef
   const hovering = useRef(false)
 
   const setSound = (on: boolean) => {
@@ -49,6 +52,11 @@ export default function VideoBanner({ src, poster, title, style }: Props) {
 
   const toggleFullscreen = (e: React.MouseEvent) => {
     e.stopPropagation()
+    if (onExpand) {
+      setSound(false)
+      onExpand()
+      return
+    }
     const wrap = wrapRef.current
     const v = vidRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null
     if (!wrap || !v) return

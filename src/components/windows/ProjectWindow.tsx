@@ -11,8 +11,9 @@ interface Props {
   project: Project
 }
 
-function PreviewModal({ project, theme, onClose }: { project: Project; theme: WorkspaceTheme; onClose: () => void }) {
+function PreviewModal({ project, theme, onClose, bannerVideo }: { project: Project; theme: WorkspaceTheme; onClose: () => void; bannerVideo?: HTMLVideoElement | null }) {
   const ref = useRef<HTMLDivElement>(null)
+  const modalVid = useRef<HTMLVideoElement>(null)
   const imgs = project.images ?? [project.image]
   const isBoard = imgs.length > 1
 
@@ -21,6 +22,26 @@ function PreviewModal({ project, theme, onClose }: { project: Project; theme: Wo
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
   }, [onClose])
+
+  // Picks up from the banner's current moment, and hands the moment back on close.
+  useEffect(() => {
+    const v = modalVid.current
+    const b = bannerVideo
+    if (!v) return
+    const start = b ? b.currentTime : 0
+    b?.pause()
+    const seek = () => { v.currentTime = start }
+    if (v.readyState >= 1) seek()
+    else v.addEventListener('loadedmetadata', seek, { once: true })
+    v.muted = false
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}) })
+    return () => {
+      if (!b) return
+      b.currentTime = v.currentTime
+      b.muted = true
+      b.play().catch(() => {})
+    }
+  }, [bannerVideo])
 
   const modal = (
     <div
@@ -79,6 +100,26 @@ function PreviewModal({ project, theme, onClose }: { project: Project; theme: Wo
             />
           ))}
         </div>
+      ) : project.video ? (
+        <video
+          ref={modalVid}
+          src={project.video}
+          poster={project.image}
+          loop
+          playsInline
+          controls
+          aria-label={`${project.title} demo video`}
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            maxWidth: '78vw', maxHeight: '68vh',
+            objectFit: 'contain',
+            borderRadius: '10px',
+            boxShadow: '0 24px 80px rgba(0,0,0,0.8)',
+            border: `1px solid ${theme.border}33`,
+            display: 'block',
+            background: '#000',
+          }}
+        />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -144,6 +185,7 @@ export default function ProjectWindow({ theme, project }: Props) {
   const [slideIdx, setSlideIdx]       = useState(0)
   const [imgError, setImgError]       = useState(false)
   const [showPreview, setShowPreview] = useState(false)
+  const bannerVid = useRef<HTMLVideoElement>(null)
   const [mounted, setMounted]         = useState(false)
   const imgs = project.images ?? []
   const hasSlides = imgs.length > 1
@@ -161,7 +203,7 @@ export default function ProjectWindow({ theme, project }: Props) {
   return (
     <>
       {mounted && showPreview && (
-        <PreviewModal project={project} theme={theme} onClose={() => setShowPreview(false)} />
+        <PreviewModal project={project} theme={theme} onClose={() => setShowPreview(false)} bannerVideo={bannerVid.current} />
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -172,6 +214,8 @@ export default function ProjectWindow({ theme, project }: Props) {
             src={project.video}
             poster={project.image}
             title={project.title}
+            videoRef={bannerVid}
+            onExpand={() => setShowPreview(true)}
             style={{
               height: '140px', flexShrink: 0,
               borderBottom: '1px solid rgba(255,255,255,0.07)',
