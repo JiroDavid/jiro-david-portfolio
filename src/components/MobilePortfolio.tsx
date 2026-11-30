@@ -6,6 +6,7 @@ import { projects, projectLog } from '@/data/projects'
 import { skills } from '@/data/skills'
 import MobileNav, { MOBILE_PAGES } from './MobileNav'
 import MobilePet from './MobilePet'
+import VideoBanner from './VideoBanner'
 
 const theme = workspaces.home
 
@@ -101,11 +102,15 @@ function ProjectsPage() {
       <SectionLabel text="PROJECTS" />
       {projects.map((project) => (
         <div key={project.id} style={{ marginBottom: '18px', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', overflow: 'hidden' }}>
-          <img
-            src={project.image}
-            alt={project.title}
-            style={{ width: '100%', height: '150px', objectFit: 'cover', display: 'block' }}
-          />
+          {project.video ? (
+            <VideoBanner src={project.video} poster={project.image} title={project.title} style={{ width: '100%', height: '150px' }} />
+          ) : (
+            <img
+              src={project.image}
+              alt={project.title}
+              style={{ width: '100%', height: '150px', objectFit: 'cover', display: 'block' }}
+            />
+          )}
           <div style={{ padding: '14px' }}>
             <h3 style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', marginBottom: '6px', color: theme.a1 }}>{project.title}</h3>
             <p style={{ fontSize: '9px', color: theme.muted, lineHeight: 1.7, marginBottom: '10px' }}>{project.description}</p>

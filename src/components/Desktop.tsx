@@ -17,16 +17,19 @@ import {
   TerminalWindow,
 } from './windows'
 
+const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!
+
 function renderContent(windowId: string, theme: WorkspaceTheme) {
   const workspaceId = theme.id
   switch (windowId) {
     case 'profile':  return <ProfileWindow theme={theme} />
     case 'log':      return <ProjectLogWindow theme={theme} />
-    case 'clip':     return <ProjectWindow theme={theme} project={projects[0]} />
-    case 'shima':    return <ProjectWindow theme={theme} project={projects[1]} />
-    case 'story':    return <ProjectWindow theme={theme} project={projects[2]} />
-    case 'birthday': return <ProjectWindow theme={theme} project={projects[3]} />
-    case 'shimammr': return <ProjectWindow theme={theme} project={projects[4]} />
+    case 'shimaclips': return <ProjectWindow theme={theme} project={bySlug('shimaclips')} />
+    case 'clip':       return <ProjectWindow theme={theme} project={bySlug('twitchtok')} />
+    case 'shimammr':   return <ProjectWindow theme={theme} project={bySlug('shimammr')} />
+    case 'shima':      return <ProjectWindow theme={theme} project={bySlug('shimatts')} />
+    case 'story':      return <ProjectWindow theme={theme} project={bySlug('storyboarder')} />
+    case 'birthday':   return <ProjectWindow theme={theme} project={bySlug('birthday')} />
     case 'skills':   return <SkillsWindow theme={theme} />
     case 'contact':  return <ContactWindow theme={theme} />
     case 'cv':       return <CvWindow theme={theme} />

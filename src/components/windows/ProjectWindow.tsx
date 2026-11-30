@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { WorkspaceTheme } from '@/data/workspaces'
 import { Project } from '@/data/projects'
+import VideoBanner from '@/components/VideoBanner'
 
 interface Props {
   theme: WorkspaceTheme
@@ -166,6 +167,18 @@ export default function ProjectWindow({ theme, project }: Props) {
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
 
         {/* Screenshot slot */}
+        {project.video ? (
+          <VideoBanner
+            src={project.video}
+            poster={project.image}
+            title={project.title}
+            style={{
+              height: '140px', flexShrink: 0,
+              borderBottom: '1px solid rgba(255,255,255,0.07)',
+              margin: '-16px -16px 16px',
+            }}
+          />
+        ) : (
         <div
           onClick={() => !imgError && setShowPreview(true)}
           style={{
@@ -219,6 +232,7 @@ export default function ProjectWindow({ theme, project }: Props) {
             </div>
           )}
         </div>
+        )}
 
         {/* Project ID + title */}
         <p style={{ fontSize: '9px', color: theme.a2, letterSpacing: '0.15em', marginBottom: '5px' }}>
